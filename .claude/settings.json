@@ -1,0 +1,103 @@
+{
+  "env": {
+    "CLAUDE_CODE_MODEL_CAPABILITIES": "mythos-magpie-7974360879=effort,xhigh_effort,max_effort;mythos-magpie-8492113981=effort,xhigh_effort,max_effort;mythos-magpie-1750758576=effort,xhigh_effort,max_effort;mythos-magpie-4649882690=effort,xhigh_effort,max_effort;mythos-magpie-9767168567=effort,xhigh_effort,max_effort;mythos-magpie-8067699270=effort,xhigh_effort,max_effort;mythos-magpie-7548167785=effort,xhigh_effort,max_effort",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "1000000",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_EXPLORE_INHERIT_CAP": "1"
+  },
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/caixi/.claude/hooks/guard-config-edit.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/caixi/.claude/hooks/vue-parse-check.js\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/caixi/.claude/hooks/redis-teach-reminder.js\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "usage-toolbar@usage-toolbar-local": true,
+    "claude-md-management@claude-plugins-official": true,
+    "mcp-server-dev@claude-plugins-official": true,
+    "skill-creator@claude-plugins-official": true,
+    "plugin-dev@claude-plugins-official": true,
+    "zero-learn@zero-learn-local": true
+  },
+  "extraKnownMarketplaces": {
+    "usage-toolbar-local": {
+      "source": {
+        "source": "directory",
+        "path": "F:\\claude-usages-toolbar"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/anthropics/claude-plugins-official.git"
+      }
+    },
+    "zero-learn-local": {
+      "source": {
+        "source": "github",
+        "repo": "caixibei/zero-learn"
+      }
+    }
+  },
+  "outputStyle": "Explanatory",
+  "modelSettings": {
+    "mythos-magpie-7548167785": {
+      "autoCompactWindow": 922000
+    },
+    "mythos-magpie-9767168567": {
+      "autoCompactWindow": 272000
+    }
+  },
+  "pluginConfigs": {
+    "usage-toolbar@inline": {
+      "options": {
+        "panelViewMode": "仅宽面板",
+        "wideMinColumns": 58,
+        "panelColumnPx": 8.8,
+        "recentRequestWindow": 20,
+        "allowSessionReset": "不可重置",
+        "allowEnhanceClear": "不可重置",
+        "latencyTealMaxSec": 2,
+        "latencyGreenMaxSec": 5,
+        "latencyYellowMaxSec": 7,
+        "barFullScaleTps": 500,
+        "autoSessionTitle": "开启",
+        "latencyOrangeMaxSec": 10,
+        "titleRefreshTurns": 3
+      }
+    }
+  },
+  "autoUpdatesChannel": "latest"
+}
