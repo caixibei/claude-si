@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/Users/caixi/.claude/hooks/guard-config-edit.js\""
+            "command": "node \"$HOME/.claude/hooks/guard-config-edit.js\""
           }
         ]
       }
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/Users/caixi/.claude/hooks/vue-parse-check.js\""
+            "command": "node \"$HOME/.claude/hooks/vue-parse-check.js\""
           }
         ]
       }
@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/Users/caixi/.claude/hooks/redis-teach-reminder.js\""
+            "command": "node \"$HOME/.claude/hooks/redis-teach-reminder.js\""
           }
         ]
       }

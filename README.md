@@ -10,7 +10,7 @@ Claude 用户级配置的版本化仓库。手工维护，用 Git 记录每次�
 
 ## 1. 仓库定位
 
-镜像 `%USERPROFILE%\.claude`（本机 `C:\Users\caixi\.claude`）中由人主动维护的部分，外加一份 MCP 服务器清单（规划中）。
+镜像用户主目录下的 `.claude`（`~/.claude`）中由人主动维护的部分，外加一份 MCP 服务器清单（规划中）。
 
 目的：让配置的每一次变化在 `git diff` 里可见、可回溯，而不是散落在 `~/.claude.json` 这种混合了状态的运行文件里。
 
@@ -19,7 +19,7 @@ Claude 用户级配置的版本化仓库。手工维护，用 Git 记录每次�
 ## 2. 目录结构
 
 ```text
-F:\claude-si\
+<仓库根>\
   .claude\                # 镜像 ~/.claude
     CLAUDE.md             # 全局指令
     settings.json         # 用户级设置
@@ -62,7 +62,7 @@ F:\claude-si\
 真实的 home 布局是：
 
 ```text
-C:\Users\caixi\
+<用户主目录>\
   .claude\          # 目录
   .claude.json      # 与目录同级的文件，MCP 在它的顶层 mcpServers
 ```
@@ -73,7 +73,7 @@ C:\Users\caixi\
 
 | 载体 | 管哪个界面 | 现状 |
 |---|---|---|
-| `C:\Users\caixi\.claude.json` → `mcpServers` | Code tab / CLI | 四个 server，当前会话实际加载 |
+| `~/.claude.json` → `mcpServers` | Code tab / CLI | 四个 server，当前会话实际加载 |
 | `%LOCALAPPDATA%\Claude-3p\claude_desktop_config.json` → `mcpServers` | 桌面 app 的聊天侧（`deploymentMode: 3p`） | 同样的四个 server，与上一处内容一致 |
 | `%APPDATA%\Claude\claude_desktop_config.json` | 另一套标准 Claude Desktop 安装 | 空，仅含 preferences |
 
@@ -108,9 +108,9 @@ C:\Users\caixi\
 
 ---
 
-## 5. 与 zcode-si 的关系
+## 5. 与 ZCode 侧镜像的关系
 
-`F:\zcode-si` 是同一套配置在 ZCode 侧的镜像，两者结构平行、命名不同：
+ZCode 侧另有一个结构平行的本地镜像仓库，同一套配置各存一份，命名不同：
 
 | | ZCode 侧 | 本仓库（Claude 侧） |
 |---|---|---|
@@ -125,8 +125,8 @@ C:\Users\caixi\
 
 ## 6. 注意事项
 
-1. **Hooks 的绝对路径**：`settings.json` 里的 hook 命令写死为 `C:/Users/caixi/.claude/hooks/*.js`。换机器或改配置目录时，这三处必须同步修改，否则 hook 会静默失效。
-2. **插件与 marketplace 是外部依赖**：`settings.json` 的 `extraKnownMarketplaces` 指向 `F:\claude-usages-toolbar` 与两个 GitHub 源，`enabledPlugins` 引用插件。仓库只记录「启用了什么」，插件本体不在仓库内。
+1. **Hooks 的路径写法**：`settings.json` 里的 hook 命令使用 `$HOME/.claude/hooks/*.js`，依赖 Git Bash 展开（Windows 上 hooks 默认经 Git Bash 执行；旧版 cmd.exe 的静默失败已由上游修复）。若后续版本改为不经 shell 执行，需回退为绝对路径。
+2. **插件与 marketplace 是外部依赖**：`settings.json` 的 `extraKnownMarketplaces` 指向本地插件目录与两个 GitHub 源，`enabledPlugins` 引用插件。仓库只记录「启用了什么」，插件本体不在仓库内。
 3. **`.claude.json` 正在被实时写入**：Code tab 运行期间引擎持续写该文件（可观察 `.claude/backups/` 不断新增）。脚本写入前必须备份，且只改 `mcpServers`，避免与引擎写入冲突。
 4. **备份不入库**：`*.bak`、`*.bak-*`、`backups/` 一律排除在 Git 之外。
 5. **本地覆盖不入库**：`~/.claude/settings.local.json` 可能含本机专有值，不纳入版本控制。
