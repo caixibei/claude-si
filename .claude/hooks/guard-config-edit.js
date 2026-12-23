@@ -13,7 +13,7 @@ try { raw = fs.readFileSync(0, 'utf8'); } catch (e) { process.exit(0); }
 let payload = null;
 try { payload = JSON.parse(raw); } catch (e) { process.exit(0); }
 
-// Codex apply_patch 使用 tool_input.command；其他编辑类输入可能直接提供 file_path。
+// Claude Code 的 Edit/Write/MultiEdit 通过 tool_input.file_path 提供目标路径；command 分支保留用于兼容 apply_patch 风格的输入。
 const toolInput = (payload && payload.tool_input) || {};
 const targets = [];
 if (toolInput.file_path) targets.push(toolInput.file_path);
@@ -31,7 +31,7 @@ if (fileNames.some((fileName) => /^application.*\.ya?ml$/i.test(fileName))) {
     hookSpecificOutput: {
       hookEventName: 'PreToolUse',
       permissionDecision: 'deny',
-      permissionDecisionReason: '该文件为环境配置文件，可能含数据源等敏感配置；Codex hooks 当前不支持 ask，请提供具体字段与改动的明确授权后由用户在会话外或通过安全替代方案处理。',
+      permissionDecisionReason: '该文件为环境配置文件，可能含数据源等敏感配置；Claude Code 下本 hook 固定返回 deny 以强制确认，请提供具体字段与改动的明确授权后再修改。',
     },
   }));
 }

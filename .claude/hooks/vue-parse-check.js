@@ -9,7 +9,7 @@
  * 行为契约：
  * 1. 校验任意项目的 .vue / .js / .mjs 源文件（解析器可用时），不干扰后端与配置编辑。
  * 2. 解析器不可用或脚本自身异常时一律静默放行（exit 0），绝不阻塞正常编辑流程。
- * 3. 发现语法错误时以 exit 2 + stderr 返回，Codex 收到后应立即读取文件修复后再继续。
+ * 3. 发现语法错误时以 exit 2 + stderr 返回，Claude Code 收到后应立即读取文件修复后再继续。
  */
 const fs = require('fs');
 const path = require('path');
@@ -31,7 +31,7 @@ try { raw = fs.readFileSync(0, 'utf8'); } catch (e) { process.exit(0); }
 let payload = null;
 try { payload = JSON.parse(raw); } catch (e) { process.exit(0); }
 
-// Codex apply_patch 使用 tool_input.command；其他编辑类输入可能直接提供 file_path。
+// Claude Code 的 Edit/Write/MultiEdit 通过 tool_input.file_path 提供目标路径；command 分支保留用于兼容 apply_patch 风格的输入。
 const toolInput = (payload && payload.tool_input) || {};
 let targets = [];
 if (toolInput.file_path) targets.push(toolInput.file_path);
@@ -178,7 +178,7 @@ for (const filePath of targets) {
   for (let i = errorStart; i < errors.length; i++) errors[i].file = filePath;
 }
 
-// 结果反馈：存在语法错误时 exit 2，stderr 会回传给 Codex，触发当场读取修复
+// 结果反馈：存在语法错误时 exit 2，stderr 会回传给 Claude Code，触发当场读取修复
 if (errors.length > 0) {
   const lines = errors.map((e) => {
     const where = e.line ? ` 第 ${e.line} 行${e.column ? ` 第 ${e.column} 列` : ''}` : '';
